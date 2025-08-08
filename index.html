@@ -89,7 +89,7 @@
     async function loadSection(section) {
       const container = document.getElementById('content-container');
       if (!section) {
-        container.innerHTML = `<p>Моля, изберете секция отгоре.</p>`;
+        container.innerHTML = `<p>Изберете на кой gamemode искате да видите tierite.</p>`;
         return;
       }
       container.innerHTML = 'Зареждане...';
@@ -117,13 +117,30 @@
     }
 
     function enableAdmin() {
-      const pass = prompt("Въведи админ парола:");
-      if (pass === "testerlogin9937") {
+      const currentSection = getSectionFromURL();
+      if (!currentSection) {
+        alert("❌ Моля, първо изберете секция.");
+        return;
+      }
+
+      // Различни пароли за всяка секция
+      const passwords = {
+        CPVP: "testercpvp",
+        ELYTRA: "testerelytra",
+        SWORD: "testersword",
+        AXE: "testeraxe",
+        NETHPOT: "testernethpot",
+        MACE: "testermace",
+        DIASMP: "testerdiasmp"
+      };
+
+      const pass = prompt(`Въведи админ парола за ${currentSection}:`);
+      if (pass === passwords[currentSection]) {
         alert("✅ Админ достъп разрешен.");
         isAdmin = true;
         enableEditing(true);
       } else {
-        alert("❌ Грешна парола.");
+        alert("❌ Грешна парола за тази секция.");
       }
     }
 
