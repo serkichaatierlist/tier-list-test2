@@ -31,6 +31,7 @@
     <a href="?section=NETHPOT"><button>NETHPOT</button></a>
     <a href="?section=MACE"><button>MACE</button></a>
     <a href="?section=DIASMP"><button>DIASMP</button></a>
+    <a href="?section=TESTERS"><button>TESTERS</button></a> <!-- Нов бутон -->
     <button id="admin-btn">🔒 Вход за админ</button>
     <button id="save-btn">💾 Запази промените</button>
   </nav>
@@ -96,7 +97,13 @@
       try {
         const doc = await db.collection('tiers').doc(section).get();
         container.innerHTML = createTiersHTML(section, doc.exists ? doc.data() : null);
-        if (isAdmin) enableEditing(true);
+
+        // Ако е TESTERS и не е админ → заключено
+        if (section === "TESTERS" && !isAdmin) {
+          enableEditing(false);
+        } else if (isAdmin) {
+          enableEditing(true);
+        }
       } catch (error) {
         container.innerHTML = 'Грешка при зареждане на данните.';
         console.error(error);
@@ -117,30 +124,13 @@
     }
 
     function enableAdmin() {
-      const currentSection = getSectionFromURL();
-      if (!currentSection) {
-        alert("❌ Моля, първо изберете секция.");
-        return;
-      }
-
-      // Различни пароли за всяка секция
-      const passwords = {
-        CPVP: "testercpvp",
-        ELYTRA: "testerelytra",
-        SWORD: "testersword",
-        AXE: "testeraxe",
-        NETHPOT: "testernethpot",
-        MACE: "testermace",
-        DIASMP: "testerdiasmp"
-      };
-
-      const pass = prompt(`Въведи админ парола за ${currentSection}:`);
-      if (pass === passwords[currentSection]) {
+      const pass = prompt("Въведи админ парола:");
+      if (pass === "testerlogin9937") {
         alert("✅ Админ достъп разрешен.");
         isAdmin = true;
         enableEditing(true);
       } else {
-        alert("❌ Грешна парола за тази секция.");
+        alert("❌ Грешна парола.");
       }
     }
 
